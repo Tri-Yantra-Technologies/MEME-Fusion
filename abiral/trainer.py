@@ -100,7 +100,7 @@ def get_scheduler(optimizer, config, steps_per_epoch=None):
             mode='min',
             factor=config.SCHEDULER_FACTOR,
             patience=config.SCHEDULER_PATIENCE,
-            verbose=True
+            # verbose=True
         )
     else:
         raise ValueError(f"Unknown scheduler: {config.SCHEDULER_TYPE}")

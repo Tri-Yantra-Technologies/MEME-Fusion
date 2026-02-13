@@ -57,18 +57,18 @@ class Config:
     K_FOLDS = 5
     
     # Early stopping
-    PATIENCE = 10  # Number of epochs to wait for improvement
-    MIN_DELTA = 1e-4  # Minimum change to qualify as improvement
+    PATIENCE = 20  # Number of epochs to wait for improvement
+    MIN_DELTA = 1e-5  # Minimum change to qualify as improvement
     
     # ==================== Optimizer Configuration ====================
-    OPTIMIZER = 'adamw'  # Options: 'adam', 'adamw', 'sgd'
+    OPTIMIZER = 'adam'  # Options: 'adam', 'adamw', 'sgd'
     SGD_MOMENTUM = 0.9  # Only used if OPTIMIZER='sgd'
     
     # Learning rate scheduler
     USE_SCHEDULER = True
-    SCHEDULER_TYPE = 'cosine'  # Options: 'cosine', 'step', 'plateau'
-    SCHEDULER_PATIENCE = 5  # For plateau scheduler
-    SCHEDULER_FACTOR = 0.5  # For plateau and step scheduler
+    SCHEDULER_TYPE = 'plateau'  # Options: 'cosine', 'step', 'plateau'
+    SCHEDULER_PATIENCE = 3  # For plateau scheduler
+    SCHEDULER_FACTOR = 0.3  # For plateau and step scheduler
     SCHEDULER_STEP_SIZE = 10  # For step scheduler
     
     # ==================== Device Configuration ====================

@@ -15,13 +15,13 @@ def experiment_image_only():
     
     config = Config()
     config.update(
-        IMAGE_FOLDER="data/images",
-        CSV_PATH="data/train.csv",
+        IMAGE_FOLDER="../train/train_images",
+        CSV_PATH="../train.csv",
         USE_MODALITY='image',
         IMAGE_TYPE='original',
         NUM_EPOCHS=50,
-        BATCH_SIZE=16,
-        LEARNING_RATE=1e-4,
+        BATCH_SIZE=8,
+        LEARNING_RATE=5e-5,
         K_FOLDS=5
     )
     
@@ -40,11 +40,11 @@ def experiment_text_only():
         IMAGE_FOLDER="../train/train_images",
         CSV_PATH="../train.csv",
         USE_MODALITY='text',
-        NUM_EPOCHS=50,
-        BATCH_SIZE=16,
-        LEARNING_RATE=1e-4,
-        K_FOLDS=5,
-        
+        NUM_EPOCHS=10,
+        BATCH_SIZE=128,
+        LEARNING_RATE=5e-5,
+        K_FOLDS=10,
+
     )
     
     summary, save_dir = main(config)
@@ -58,8 +58,8 @@ def experiment_multimodal_early_fusion():
     
     config = Config()
     config.update(
-        IMAGE_FOLDER="data/images",
-        CSV_PATH="data/train.csv",
+        IMAGE_FOLDER="../train/train_images",
+        CSV_PATH="../train.csv",
         USE_MODALITY='both',
         FUSION_STRATEGY='early',
         IMAGE_TYPE='original',
@@ -81,8 +81,8 @@ def experiment_multimodal_late_fusion_voting():
     
     config = Config()
     config.update(
-        IMAGE_FOLDER="data/images",
-        CSV_PATH="data/train.csv",
+        IMAGE_FOLDER="../train/train_images",
+        CSV_PATH="../train.csv",
         USE_MODALITY='both',
         FUSION_STRATEGY='late_voting',
         IMAGE_TYPE='original',
@@ -104,8 +104,8 @@ def experiment_multimodal_late_fusion_bagging():
     
     config = Config()
     config.update(
-        IMAGE_FOLDER="data/images",
-        CSV_PATH="data/train.csv",
+        IMAGE_FOLDER="../train/train_images",
+        CSV_PATH="../train.csv",
         USE_MODALITY='both',
         FUSION_STRATEGY='late_bagging',
         IMAGE_TYPE='original',
@@ -127,8 +127,8 @@ def experiment_multimodal_hybrid_fusion():
     
     config = Config()
     config.update(
-        IMAGE_FOLDER="data/images",
-        CSV_PATH="data/train.csv",
+        IMAGE_FOLDER="../train/train_images",
+        CSV_PATH="../train.csv",
         USE_MODALITY='both',
         FUSION_STRATEGY='hybrid',
         IMAGE_TYPE='original',
@@ -151,8 +151,8 @@ def experiment_text_removed_image():
     
     config = Config()
     config.update(
-        IMAGE_FOLDER="data/images",
-        CSV_PATH="data/train.csv",
+        IMAGE_FOLDER="../train/train_images",
+        CSV_PATH="../train.csv",
         USE_MODALITY='image',
         IMAGE_TYPE='text_removed',
         NUM_EPOCHS=50,
@@ -173,8 +173,8 @@ def experiment_text_removed_with_text():
     
     config = Config()
     config.update(
-        IMAGE_FOLDER="data/images",
-        CSV_PATH="data/train.csv",
+        IMAGE_FOLDER="../train/train_images",
+        CSV_PATH="../train.csv",
         USE_MODALITY='both',
         FUSION_STRATEGY='hybrid',
         IMAGE_TYPE='text_removed',

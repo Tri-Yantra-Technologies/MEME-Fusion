@@ -9,7 +9,7 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 from PIL import Image
 import numpy as np
-from sklearn.model_selection import KFold
+from sklearn.model_selection import KFold, StratifiedKFold
 
 class MultimodalDataset(Dataset):
     """
@@ -146,12 +146,14 @@ def create_dataloaders(csv_path,
     num_classes = df[label_col].nunique()
     print(f"Detected {num_classes} classes in the dataset")
     
-    # Create K-fold splits
-    kfold = KFold(n_splits=k_folds, shuffle=True, random_state=seed)
+    # Create Stratified K-fold splits
+    skf = StratifiedKFold(n_splits=k_folds, shuffle=True, random_state=seed)
     
     # Get train and validation indices for the current fold
+    # StratifiedKFold.split requires X and y (labels)
     all_indices = np.arange(len(df))
-    splits = list(kfold.split(all_indices))
+    labels = df[label_col].values
+    splits = list(skf.split(all_indices, labels))
     train_idx, val_idx = splits[fold_idx]
     
     # Split dataframe
@@ -190,7 +192,7 @@ def create_dataloaders(csv_path,
         train_dataset,
         batch_size=batch_size,
         shuffle=True,
-        num_workers=4 if torch.cuda.is_available() else 0,
+        num_workers=8 if torch.cuda.is_available() or torch.backends.mps.is_available() else 0,
         pin_memory=True if torch.cuda.is_available() else False
     )
     
@@ -198,7 +200,7 @@ def create_dataloaders(csv_path,
         val_dataset,
         batch_size=batch_size,
         shuffle=False,
-        num_workers=4 if torch.cuda.is_available() else 0,
+        num_workers=4 if torch.cuda.is_available() or torch.backends.mps.is_available() else 0,
         pin_memory=True if torch.cuda.is_available() else False
     )
     

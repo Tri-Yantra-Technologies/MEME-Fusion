@@ -77,9 +77,9 @@ def ablation_text_only():
         IMAGE_FOLDER="../train/train_images",
         CSV_PATH="../train.csv",
         USE_MODALITY='text',  # Text only
-        BATCH_SIZE=16,
+        BATCH_SIZE=64,
         LEARNING_RATE=1e-4,
-        NUM_EPOCHS=50,
+        NUM_EPOCHS=5,
         K_FOLDS=5
     )
     return main(config)
@@ -256,10 +256,10 @@ def hyperparameter_tuning_example():
         WEIGHT_DECAY=1e-4,          # Stronger L2 regularization
         
         # Optimizer and scheduler
-        OPTIMIZER='adamw',
+        OPTIMIZER='adamw ',
         USE_SCHEDULER=True,
         SCHEDULER_TYPE='cosine',
-        
+        ,
         # Early stopping
         PATIENCE=20,                 # More patience
         MIN_DELTA=1e-5
