@@ -111,11 +111,19 @@ class Experiments(unittest.TestCase):
         summary = json.loads((run / "run.json").read_text())
         self.assertEqual(len(summary["scores"]), 2)
         self.assertEqual(len(list(run.glob("*.pt"))), 6)
+        rows = self.csv.read_text(encoding="utf-8").splitlines()
+        self.csv.write_text("\n".join([rows[0], *reversed(rows[1:])]), encoding="utf-8")
         main(["predict", "--output", str(output), *common])
         with output.open() as source:
             rows = list(csv.DictReader(source))
         self.assertEqual([row["index"] for row in rows], self.names)
         self.assertTrue(all(row["label"] in ("0", "1", "2") for row in rows))
+        ordered = self.root / "ordered.csv"
+        votes = torch.eye(3)[[0, 1, 2, 0, 1, 2]]
+        with patch("meme_fusion.train.probabilities", return_value=votes):
+            main(["predict", "--output", str(ordered), *common])
+        with ordered.open() as source:
+            self.assertEqual([int(r["label"]) for r in csv.DictReader(source)], [2, 1, 0] * 2)
         with self.assertRaises(FileExistsError):
             main(["predict", "--output", str(output), *common])
 

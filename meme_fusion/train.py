@@ -139,5 +139,5 @@ def predict(args, data, run):
     with args.output.open("x", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["index", "label"])
-        writer.writerows(zip(data.names, labels, strict=True))
+        writer.writerows(sorted(zip(data.names, labels, strict=True)))
     print(f"Wrote {len(labels)} predictions to {args.output}")
