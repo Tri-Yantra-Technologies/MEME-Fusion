@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the CHiPSAL 2026 paper when using MEME-Fusion. All three authors contributed equally."
+title: "MEME-Fusion for Nepali memes"
+type: software
+repository-code: "https://github.com/Tri-Yantra-Technologies/MEME-Fusion"
+authors:
+  - family-names: Wagle
+    given-names: Samir
+  - family-names: Khanal
+    given-names: Reewaj
+  - family-names: Adhikari
+    given-names: Abiral
+preferred-citation:
+  type: conference-paper
+  title: "MEME-Fusion@CHiPSAL 2026: Multimodal Ablation Study of Hate Detection and Sentiment Analysis on Nepali Memes"
+  authors:
+    - family-names: Wagle
+      given-names: Samir
+    - family-names: Khanal
+      given-names: Reewaj
+    - family-names: Adhikari
+      given-names: Abiral
+  collection-title: "Proceedings of the Second workshop on Challenges in Processing South Asian Languages (CHiPSAL2026)"
+  conference:
+    name: "CHiPSAL 2026 at LREC"
+    city: Palma
+    country: ES
+  publisher:
+    name: "European Language Resources Association (ELRA)"
+  year: 2026
+  month: 5
+  start: 300
+  end: 307
+  doi: 10.63317/2womrc9pc2b7
+  url: "https://lrec.elra.info/lrec2026-ws-chipsal-31"
