@@ -60,14 +60,8 @@ During release verification, we decoded 1,068 training images and 134 test image
 
 Both tasks completed a CPU smoke test using the full pretrained encoders, two training examples per class, two folds, one epoch and two test examples. This checks training, saving, reloading and CSV export. The scores in the README come from the paper. A full repeat of the original training and blind evaluation would require the corresponding data, splits, compute and organizer access.
 
-## Team history
+## Equal contribution
 
-The [published paper](https://www.lrec-conf.org/proceedings/lrec2026/workshops/chipsal/pdf/2026.chipsal-1.31.pdf#page=1) credits all three authors equally. These commits illustrate specific implementation work.
-
-| Author | Examples in the preserved history |
-|---|---|
-| [Samir Wagle](https://github.com/SamirWagle) | [Multimodal training framework](https://github.com/Tri-Yantra-Technologies/MEME-Fusion/commit/c9a325528c23f6106f04cd1f5137ad113a73be47) and [experiment configurations](https://github.com/Tri-Yantra-Technologies/MEME-Fusion/commit/3958f4757c09fe722e53e629436d8f2333b33834) |
-| [Reewaj Khanal](https://github.com/reewajkhanalrk10) | [Meme text and image splitter](https://github.com/Tri-Yantra-Technologies/MEME-Fusion/commit/063607bb3a08bde533d6f3515cc50e631eb69b39) and [OCR preprocessing](https://github.com/Tri-Yantra-Technologies/MEME-Fusion/commit/0ac4e6e04cd2a0f665f036bd5c9eb743a8383165) |
-| [Abiral Adhikari](https://github.com/abiral-adhikari) | [Ablation setup and fusion heads](https://github.com/Tri-Yantra-Technologies/MEME-Fusion/commit/16fe82d970fbf63f2757015a88d631b48f46ab3c) and [partial fine-tuning](https://github.com/Tri-Yantra-Technologies/MEME-Fusion/commit/1330e9f8efe6c2e965d02367e98c96173481d8bf) |
+[Samir Wagle](https://github.com/SamirWagle), [Reewaj Khanal](https://github.com/reewajkhanalrk10) and [Abiral Adhikari](https://github.com/abiral-adhikari) **contributed equally to the research, implementation, experiments and paper.** The [paper](https://www.lrec-conf.org/proceedings/lrec2026/workshops/chipsal/pdf/2026.chipsal-1.31.pdf#page=1) records equal contribution on its first page.
 
 The [source notice](upstream-LICENSE) is preserved as supplied with the development code.

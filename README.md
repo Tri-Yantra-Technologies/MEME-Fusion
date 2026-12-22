@@ -4,9 +4,11 @@
 
 [Paper PDF](https://www.lrec-conf.org/proceedings/lrec2026/workshops/chipsal/pdf/2026.chipsal-1.31.pdf) · [LREC proceedings](https://lrec.elra.info/lrec2026-ws-chipsal-31) · [DOI](https://doi.org/10.63317/2womrc9pc2b7) · [BibTeX](paper.bib) · [Reproduction guide](docs/reproduction.md)
 
-**Team TYT** · [Samir Wagle](https://github.com/SamirWagle) · [Reewaj Khanal](https://github.com/reewajkhanalrk10) · [Abiral Adhikari](https://github.com/abiral-adhikari)
+## Equal contribution
 
-All three authors contributed equally. Department of Computer Science and Engineering, Kathmandu University, Nepal.
+[Samir Wagle](https://github.com/SamirWagle), [Reewaj Khanal](https://github.com/reewajkhanalrk10) and [Abiral Adhikari](https://github.com/abiral-adhikari) **contributed equally to the research, implementation, experiments and paper.**
+
+Team TYT · Department of Computer Science and Engineering, Kathmandu University, Nepal
 
 ## Results from the paper
 
