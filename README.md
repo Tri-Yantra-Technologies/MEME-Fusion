@@ -10,7 +10,7 @@
 
 Team TYT · Department of Computer Science and Engineering, Kathmandu University, Nepal
 
-[Reproduce the experiments](#reproduce-the-experiments) · [Compare the results](#5-compare-your-results) · [Cite the paper](#citation-and-responsible-use)
+[Reproduce the experiments](#reproduce-the-experiments) · [Command-line reference](#command-line-reference) · [Compare the results](#5-compare-your-results) · [Cite the paper](#citation-and-responsible-use)
 
 ## Results from the paper
 
@@ -93,6 +93,8 @@ data/
 - [Task A](https://www.codabench.org/competitions/12090/) uses 0 for non-hate and 1 for hate. [Task B](https://www.codabench.org/competitions/12091/) uses 0 for negative, 1 for neutral and 2 for positive.
 
 ### 3. Train M7 and generate predictions
+
+See the [command-line reference](#command-line-reference) for every flag, its default and the inputs each model needs.
 
 The commands below run five stratified folds with seed 42, batch size 8 and up to 50 epochs. Each class needs at least five training examples. The best validation macro-F1 in each fold determines which checkpoint to keep. Training stops after 10 epochs without improvement.
 
@@ -186,6 +188,69 @@ python -m zipfile -c runs/B-M7/submission.zip runs/B-M7/predictions.csv
 ```
 
 See the [reproduction guide](docs/reproduction.md) for M1–M8, OCR ablation, training settings and verification limits.
+
+## Command-line reference
+
+Use `-h` or `--help` to print the available options and exit. Put the flag after the command you want to inspect.
+
+```bash
+python -m meme_fusion --help
+python -m meme_fusion train --help
+python -m meme_fusion predict --help
+python -m meme_fusion.ablate --help
+```
+
+### Shared training and prediction flags
+
+| Flag | Required or default | What it does |
+|---|---|---|
+| `--csv FILE` | Required | Reads the training or prediction CSV. Each row needs a unique `index`. Include `text` for models that use OCR. |
+| `--run DIR` | Required | Training creates a new directory for checkpoints and `run.json`. Prediction loads those files from an existing run. |
+| `--images DIR` | Depends on model | Reads original images by filename from the CSV’s `index` column. |
+| `--ablated-images DIR` | Required for M3 and M8 | Reads images with text blurred. Use this image flag alone for both training and prediction. |
+| `--batch-size N` | `8` | Processes this many examples per batch. Use a positive integer. Lower it if memory is limited. |
+| `--device DEVICE` | `cuda` if available, otherwise `cpu` | Choose `cpu`, `cuda` for a CUDA GPU, or `mps` for a supported Mac. Select `mps` explicitly to use it. |
+
+**Choose the inputs for your model.** The CSV columns below are needed for prediction and training. Training also requires labels, either in the same CSV or via `--labels`.
+
+| Model | CSV columns | Image flag |
+|---|---|---|
+| M1 | `index,text` | Omit both image flags. M1 ignores `--images`. |
+| M2 | `index` | `--images` |
+| M3 | `index` | `--ablated-images` |
+| M4, M5, M6, M7 | `index,text` | `--images` |
+| M8 | `index,text` | `--ablated-images` with the original OCR text in the CSV |
+
+### Training only
+
+`python -m meme_fusion train` trains one model configuration across all folds. Add these options to the [shared flags](#shared-training-and-prediction-flags).
+
+| Flag | Required or default | What it does |
+|---|---|---|
+| `--task TASK` | Required | Selects `A` for binary hate detection or `B` for three-class sentiment analysis. |
+| `--model MODEL` | `M7` | Selects one of [M1 through M8](#results-from-the-paper). Use the uppercase ID. |
+| `--labels FILE` | Required if `--csv` lacks `label` | Joins a separate `index,label` file by filename. Both files must contain the same IDs. Omit this flag if the input CSV already includes labels. |
+| `--epochs N` | `50` | Caps training epochs per fold and ensemble member. Use a positive integer. Training can stop earlier after 10 epochs without improvement. |
+| `--folds N` | `5` | Sets the number of stratified folds. Choose at least 2 and at most the number of examples in the smallest class. |
+| `--seed N` | `42` | Sets the random seed for the split and training. Use a small nonnegative integer. Keep the seed and training row order fixed when comparing models. |
+
+### Prediction only
+
+`python -m meme_fusion predict` reads the task and model from `--run` and averages checkpoint probabilities. Use the [shared flags](#shared-training-and-prediction-flags) with the test data and supply the output path.
+
+| Flag | Required or default | What it does |
+|---|---|---|
+| `--output FILE` | Required | Writes a new CSV with `index,label` sorted by filename. Choose a file that does not already exist, such as `runs/A-M7/predictions.csv`. |
+
+### Image ablation
+
+`python -m meme_fusion.ablate` uses Tesseract to blur detected words for M3 and M8. Run it separately for each split. See [step 4](#4-run-the-remaining-ablations) for the language packs and example commands.
+
+| Flag | Required or default | What it does |
+|---|---|---|
+| `--csv FILE` | Required | Lists the filenames to process in the `index` column. |
+| `--images DIR` | Required | Points to the original images for this split. |
+| `--output DIR` | Required | Creates a new directory and saves blurred copies under the original filenames. Pass this directory to `--ablated-images`. |
 
 ## Citation and responsible use
 
